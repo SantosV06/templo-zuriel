@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; background: #d5d0c6; }
+  .grid { display: grid; grid-template-columns: 180px 180px; gap: 8px; padding: 8px; }
+  .cell { background: #eee; padding: 8px; }
+  svg.lg { width: 128px; height: 128px; }
+  svg.sm { width: 32px; height: 32px; margin-right: 8px; }
+  svg.xs { width: 16px; height: 16px; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="cell">
+    <svg class="lg" viewBox="0 0 64 64"><g id="side"></g></svg>
+    <div><svg class="sm" viewBox="0 0 64 64"><use href="#side"/></svg><svg class="xs" viewBox="0 0 64 64"><use href="#side"/></svg></div>
+  </div>
+  <div class="cell">
+    <svg class="lg" viewBox="0 0 64 64"><g id="front"></g></svg>
+    <div><svg class="sm" viewBox="0 0 64 64"><use href="#front"/></svg><svg class="xs" viewBox="0 0 64 64"><use href="#front"/></svg></div>
+  </div>
+</div>
+<script>
+document.getElementById("side").innerHTML = `
+  <rect width="64" height="64" rx="14" fill="#0E3D6E"/>
+  <circle cx="32" cy="32" r="24" fill="#1D6CB5"/>
+  <g fill="#F4EFE6">
+    <polygon points="10,33 22,27 22,39"/>
+    <circle cx="26" cy="32" r="7"/>
+    <ellipse cx="38" cy="38" rx="15" ry="9" transform="rotate(-8 38 38)"/>
+    <path d="M28 34 C30 18 42 12 50 18 C44 22 40 30 40 38 C36 34 32 34 28 34 Z"/>
+    <polygon points="48,40 62,32 60,46 46,44"/>
+  </g>`;
+document.getElementById("front").innerHTML = `
+  <rect width="64" height="64" rx="14" fill="#0E3D6E"/>
+  <circle cx="32" cy="33" r="24" fill="#1D6CB5"/>
+  <g fill="#F4EFE6">
+    <path d="M30 40 L12 18 C18 22 24 30 30 40 Z"/>
+    <path d="M34 40 L54 16 C46 22 40 30 34 40 Z"/>
+    <ellipse cx="32" cy="42" rx="9" ry="11"/>
+    <circle cx="27" cy="34" r="5.5"/>
+    <polygon points="16,35 25,31 25,39"/>
+    <polygon points="26,50 38,50 32,58"/>
+  </g>`;
+</script>
+</body>
+</html>
