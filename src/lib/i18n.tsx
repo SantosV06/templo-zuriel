@@ -257,6 +257,10 @@ const es = {
     verse: "Nuestra roca es solo Dios.",
     rights: "Templo Zuriel de las Asambleas de Dios",
   },
+  cookies: {
+    text: "Este sitio guarda una cookie para la sesión de la oficina. No usamos cookies de rastreo.",
+    accept: "Entendido",
+  },
 };
 
 const en: Dictionary = {
@@ -502,6 +506,10 @@ const en: Dictionary = {
   footer: {
     verse: "Our rock is God alone.",
     rights: "Templo Zuriel of the Assemblies of God",
+  },
+  cookies: {
+    text: "This site stores a cookie for the office session. We don't use tracking cookies.",
+    accept: "OK",
   },
 };
 

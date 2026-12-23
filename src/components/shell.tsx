@@ -130,6 +130,36 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+      <CookieNotice />
+    </div>
+  );
+}
+
+function CookieNotice() {
+  const { t } = useLocale();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (localStorage.getItem("zuriel-cookies") !== "1") setVisible(true);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-5 py-4">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-ink-soft">{t.cookies.text}</p>
+        <button
+          type="button"
+          className="btn btn-primary shrink-0"
+          onClick={() => {
+            localStorage.setItem("zuriel-cookies", "1");
+            setVisible(false);
+          }}
+        >
+          {t.cookies.accept}
+        </button>
+      </div>
     </div>
   );
 }
