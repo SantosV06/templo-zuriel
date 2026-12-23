@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getSql } from "@/lib/db";
+import { requireStaff } from "@/lib/office.server";
 import { areas, campuses, statuses } from "@/lib/places";
 
 const campusSchema = z.enum(campuses);
@@ -110,6 +111,7 @@ export const joinAsVolunteer = createServerFn({ method: "POST" })
   });
 
 export const listRegistry = createServerFn({ method: "GET" }).handler(async () => {
+  await requireStaff();
   const sql = await getSql();
   const subscriptions = await sql<{
     id: number;
@@ -170,6 +172,7 @@ export const setVolunteerStatus = createServerFn({ method: "POST" })
     return parsed.data;
   })
   .handler(async ({ data }) => {
+    await requireStaff();
     const sql = await getSql();
     await sql`
       update volunteers set status = ${data.status} where id = ${data.id}
@@ -184,6 +187,7 @@ export const removeRegistryRow = createServerFn({ method: "POST" })
     return parsed.data;
   })
   .handler(async ({ data }) => {
+    await requireStaff();
     const sql = await getSql();
     if (data.kind === "subscription") {
       await sql`delete from subscriptions where id = ${data.id}`;

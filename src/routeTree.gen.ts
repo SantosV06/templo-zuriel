@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as ParticipaRouteImport } from './routes/participa'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as RedesRouteImport } from './routes/redes'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as SedesRouteImport } from './routes/sedes'
@@ -29,6 +30,11 @@ const NosotrosRoute = NosotrosRouteImport.update({
 const ParticipaRoute = ParticipaRouteImport.update({
   id: '/participa',
   path: '/participa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RedesRoute = RedesRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/nosotros': typeof NosotrosRoute
   '/participa': typeof ParticipaRoute
+  '/recuperar': typeof RecuperarRoute
   '/redes': typeof RedesRoute
   '/registro': typeof RegistroRoute
   '/sedes': typeof SedesRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/nosotros': typeof NosotrosRoute
   '/participa': typeof ParticipaRoute
+  '/recuperar': typeof RecuperarRoute
   '/redes': typeof RedesRoute
   '/registro': typeof RegistroRoute
   '/sedes': typeof SedesRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/nosotros': typeof NosotrosRoute
   '/participa': typeof ParticipaRoute
+  '/recuperar': typeof RecuperarRoute
   '/redes': typeof RedesRoute
   '/registro': typeof RegistroRoute
   '/sedes': typeof SedesRoute
@@ -75,14 +84,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/nosotros' | '/participa' | '/redes' | '/registro' | '/sedes'
+    | '/'
+    | '/nosotros'
+    | '/participa'
+    | '/recuperar'
+    | '/redes'
+    | '/registro'
+    | '/sedes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/nosotros' | '/participa' | '/redes' | '/registro' | '/sedes'
+  to:
+    | '/'
+    | '/nosotros'
+    | '/participa'
+    | '/recuperar'
+    | '/redes'
+    | '/registro'
+    | '/sedes'
   id:
     | '__root__'
     | '/'
     | '/nosotros'
     | '/participa'
+    | '/recuperar'
     | '/redes'
     | '/registro'
     | '/sedes'
@@ -92,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   NosotrosRoute: typeof NosotrosRoute
   ParticipaRoute: typeof ParticipaRoute
+  RecuperarRoute: typeof RecuperarRoute
   RedesRoute: typeof RedesRoute
   RegistroRoute: typeof RegistroRoute
   SedesRoute: typeof SedesRoute
@@ -118,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/participa'
       fullPath: '/participa'
       preLoaderRoute: typeof ParticipaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/redes': {
@@ -148,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   NosotrosRoute: NosotrosRoute,
   ParticipaRoute: ParticipaRoute,
+  RecuperarRoute: RecuperarRoute,
   RedesRoute: RedesRoute,
   RegistroRoute: RegistroRoute,
   SedesRoute: SedesRoute,

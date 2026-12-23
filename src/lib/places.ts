@@ -7,12 +7,14 @@ export const places = {
     directions:
       "https://www.google.com/maps/dir/?api=1&destination=9.062109,-79.493787",
     embed:
-      "https://www.openstreetmap.org/export/embed.html?bbox=-79.502%2C9.056%2C-79.486%2C9.068&layer=mapnik&marker=9.062109%2C-79.493787",
+      "https://maps.google.com/maps?q=9.062109,-79.493787&hl=es&z=17&output=embed",
   },
   dos: {
     maps: "https://www.google.com/maps/search/?api=1&query=Templo%20Zuriel%20N%C2%B02",
     listing:
       "https://www.google.com/search?kgmid=%2Fg%2F11kpnkvzc1&q=Templo%20Zuriel%20N%C2%B02&hl=es",
+    embed:
+      "https://maps.google.com/maps?q=Templo%20Zuriel%20N%C2%B02%20Panam%C3%A1&hl=es&z=15&output=embed",
   },
   socials: {
     facebook: "https://www.facebook.com/share/19zXty6AZo/",

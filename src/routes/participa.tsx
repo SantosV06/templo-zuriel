@@ -4,8 +4,17 @@ import { PageIntro } from "@/components/shell";
 import { useLocale } from "@/lib/i18n";
 import { areas, campuses, type Area, type Campus } from "@/lib/places";
 import { joinAsVolunteer, subscribeToNews } from "@/lib/registry.functions";
+import { pageMeta } from "@/lib/seo";
 
-export const Route = createFileRoute("/participa")({ component: Join });
+export const Route = createFileRoute("/participa")({
+  head: () =>
+    pageMeta(
+      "/participa",
+      "Participar · Templo Zuriel",
+      "Suscríbete a los avisos de Templo Zuriel o ofrece tu tiempo como voluntario.",
+    ),
+  component: Join,
+});
 
 function Join() {
   const { t } = useLocale();

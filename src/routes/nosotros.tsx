@@ -1,8 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "@/components/shell";
 import { useLocale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
 
-export const Route = createFileRoute("/nosotros")({ component: About });
+export const Route = createFileRoute("/nosotros")({
+  head: () =>
+    pageMeta(
+      "/nosotros",
+      "Nosotros · Templo Zuriel",
+      "Templo Zuriel nació el 26 de agosto de 1988. Una iglesia de las Asambleas de Dios al servicio de San Miguelito.",
+    ),
+  component: About,
+});
 
 function About() {
   const { t } = useLocale();

@@ -2,8 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "@/components/shell";
 import { useLocale } from "@/lib/i18n";
 import { places } from "@/lib/places";
+import { pageMeta } from "@/lib/seo";
 
-export const Route = createFileRoute("/sedes")({ component: Campuses });
+export const Route = createFileRoute("/sedes")({
+  head: () =>
+    pageMeta(
+      "/sedes",
+      "Sedes · Templo Zuriel",
+      "Templo Zuriel en Mano de Piedra, Calle Principal de Cerro Batea, y Templo Zuriel N.º 2. San Miguelito, Panamá.",
+    ),
+  component: Campuses,
+});
 
 function Campuses() {
   const { t } = useLocale();
@@ -53,11 +62,13 @@ function Campuses() {
               </a>
             </div>
           </div>
-          <div className="flex min-h-64 flex-col justify-end bg-dove-deep p-6 text-paper sm:p-8">
-            <p className="text-xs font-medium tracking-widest text-foam uppercase">{c.frame}</p>
-            <p className="mt-3 font-display text-3xl">{c.dosName}</p>
-            <p className="mt-3 max-w-sm text-foam">{c.dosNote}</p>
-          </div>
+          <iframe
+            title={c.dosName}
+            src={places.dos.embed}
+            className="h-80 w-full bg-foam lg:h-full lg:min-h-80"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </section>
       </div>
     </article>

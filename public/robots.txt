@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /registro
+Disallow: /recuperar
+
+Sitemap: https://templozuriel.com/sitemap.xml

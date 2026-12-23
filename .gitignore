@@ -3,3 +3,8 @@ node_modules/
 .github_repo
 .env
 .env.*
+.vercel/
+screenshots/
+artifacts/
+.grok/preview.log
+.grok/og-pending

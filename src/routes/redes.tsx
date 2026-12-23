@@ -2,8 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "@/components/shell";
 import { useLocale } from "@/lib/i18n";
 import { places } from "@/lib/places";
+import { pageMeta } from "@/lib/seo";
 
-export const Route = createFileRoute("/redes")({ component: Social });
+export const Route = createFileRoute("/redes")({
+  head: () =>
+    pageMeta(
+      "/redes",
+      "Redes · Templo Zuriel",
+      "Facebook, Instagram y YouTube de Templo Zuriel Panamá, y los mapas de sus dos sedes.",
+    ),
+  component: Social,
+});
 
 function Social() {
   const { t } = useLocale();

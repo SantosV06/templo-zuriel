@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocale, type Locale } from "@/lib/i18n";
 import { places } from "@/lib/places";
 
@@ -9,11 +9,32 @@ const links = [
   { to: "/sedes", key: "campuses", exact: false },
   { to: "/redes", key: "social", exact: false },
   { to: "/participa", key: "join", exact: false },
+  { to: "/registro", key: "registry", exact: false },
 ] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const { t, locale, setLocale } = useLocale();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    let armed = false;
+    const arm = window.setTimeout(() => {
+      armed = true;
+    }, 350);
+    const close = () => {
+      if (armed) setOpen(false);
+    };
+    window.addEventListener("scroll", close, { passive: true });
+    window.addEventListener("wheel", close, { passive: true });
+    window.addEventListener("touchmove", close, { passive: true });
+    return () => {
+      window.clearTimeout(arm);
+      window.removeEventListener("scroll", close);
+      window.removeEventListener("wheel", close);
+      window.removeEventListener("touchmove", close);
+    };
+  }, [open]);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -82,29 +103,30 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-[1.4fr_1fr]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-display text-2xl tracking-tight">{t.brand}</p>
-            <p className="mt-2 max-w-sm text-ink-soft">{t.footer.verse}</p>
-            <p className="mt-6 text-sm text-ink-soft">
-              {t.footer.rights}
-              <span className="mx-2">·</span>
-              {t.place}
-            </p>
+            <p className="mt-2 text-ink-soft">{t.footer.verse}</p>
+            <p className="mt-1 text-sm text-ink-soft">{t.footer.rights}</p>
+            <address className="mt-5 text-sm text-ink-soft not-italic">
+              <span className="block">Calle Principal, Cerro Batea</span>
+              <span className="block">Mano de Piedra, San Miguelito</span>
+              <span className="block">Panamá</span>
+              <a className="mt-2 inline-block text-ink hover:underline" href={places.dos.maps}>
+                {t.campuses.dosName}
+              </a>
+            </address>
           </div>
-          <div className="flex flex-wrap content-start gap-x-5 gap-y-3 text-sm">
-            <a className="text-ink-soft hover:text-ink" href={places.socials.facebook}>
-              Facebook
-            </a>
-            <a className="text-ink-soft hover:text-ink" href={places.socials.instagram}>
-              Instagram
-            </a>
-            <a className="text-ink-soft hover:text-ink" href={places.socials.youtube}>
-              YouTube
-            </a>
-            <Link to="/registro" className="text-ink-soft hover:text-ink">
-              {t.nav.registry}
-            </Link>
+          <div className="flex items-center gap-3">
+            <SocialLink href={places.socials.facebook} label="Facebook">
+              <FacebookIcon />
+            </SocialLink>
+            <SocialLink href={places.socials.instagram} label="Instagram">
+              <InstagramIcon />
+            </SocialLink>
+            <SocialLink href={places.socials.youtube} label="YouTube">
+              <YouTubeIcon />
+            </SocialLink>
           </div>
         </div>
       </footer>
@@ -160,5 +182,51 @@ export function PageIntro({
       <h1 className="mt-3 max-w-3xl text-4xl leading-tight sm:text-5xl">{title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">{lead}</p>
     </header>
+  );
+}
+
+function SocialLink({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-paper-2"
+    >
+      {children}
+    </a>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="currentColor">
+      <path d="M14.5 8.5V6.8c0-.7.5-1 1.2-1H17V3h-2.1C12.2 3 11 4.4 11 6.6v1.9H9v2.8h2V21h3.5v-9.7h2.3l.3-2.8h-2.6z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <circle cx="12" cy="12" r="3.5" />
+      <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="currentColor">
+      <path d="M22 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 9 2 12.2 2 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM10 15.5v-6.6l5.2 3.3-5.2 3.3z" />
+    </svg>
   );
 }
