@@ -194,6 +194,11 @@ const es = {
       en_contacto: "En contacto",
       sirviendo: "Sirviendo",
     },
+    mail: {
+      baja: "Se dio de baja por correo",
+      rebote: "El correo rebotó",
+      queja: "Marcado como no deseado",
+    },
     count: "entradas",
   },
   office: {
@@ -434,6 +439,11 @@ const en: Dictionary = {
       nuevo: "New",
       en_contacto: "In touch",
       sirviendo: "Serving",
+    },
+    mail: {
+      baja: "Unsubscribed by email",
+      rebote: "The email bounced",
+      queja: "Marked as spam",
     },
     count: "entries",
   },

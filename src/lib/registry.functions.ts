@@ -40,6 +40,7 @@ export type SubscriptionRow = {
   email: string;
   campus: string;
   locale: string;
+  mailStatus: string;
   createdAt: string;
 };
 
@@ -75,7 +76,12 @@ export const subscribeToNews = createServerFn({ method: "POST" })
     if (existing.length > 0) {
       await sql`
         update subscriptions
-        set name = ${data.name}, campus = ${data.campus}, locale = ${data.locale}
+        set name = ${data.name},
+            campus = ${data.campus},
+            locale = ${data.locale},
+            mail_status = 'activo',
+            mail_reason = '',
+            mail_updated_at = now()
         where email = ${email}
       `;
       return { ok: true as const, already: true };
@@ -119,9 +125,10 @@ export const listRegistry = createServerFn({ method: "GET" }).handler(async () =
     email: string;
     campus: string;
     locale: string;
+    mail_status: string;
     created_at: unknown;
   }>`
-    select id, name, email, campus, locale, created_at
+    select id, name, email, campus, locale, mail_status, created_at
     from subscriptions
     order by id desc
     limit 200
@@ -149,6 +156,7 @@ export const listRegistry = createServerFn({ method: "GET" }).handler(async () =
       email: row.email,
       campus: row.campus,
       locale: row.locale,
+      mailStatus: row.mail_status,
       createdAt: stamp(row.created_at),
     })),
     volunteers: volunteers.map((row) => ({

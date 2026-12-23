@@ -468,6 +468,9 @@ function Desk({ user, onLeave }: { user: OfficeUser; onLeave: () => void }) {
               <li key={row.id} className="rounded-xl border border-line p-4">
                 <p className="font-medium">{row.name}</p>
                 <p className="break-all text-ink-soft">{row.email}</p>
+                {row.mailStatus === "baja" || row.mailStatus === "rebote" || row.mailStatus === "queja" ? (
+                  <p className="mt-1 text-sm text-dove-deep">{r.mail[row.mailStatus]}</p>
+                ) : null}
                 <button type="button" className="btn btn-line mt-3" onClick={() => setPendingId(`s-${row.id}`)}>
                   {r.remove}
                 </button>

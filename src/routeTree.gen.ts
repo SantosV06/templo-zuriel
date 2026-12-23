@@ -16,6 +16,7 @@ import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as RedesRouteImport } from './routes/redes'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as SedesRouteImport } from './routes/sedes'
+import { Route as ApiBrevoWebhookRouteImport } from './routes/api/brevo/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const SedesRoute = SedesRouteImport.update({
   path: '/sedes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiBrevoWebhookRoute = ApiBrevoWebhookRouteImport.update({
+  id: '/api/brevo/webhook',
+  path: '/api/brevo/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/redes': typeof RedesRoute
   '/registro': typeof RegistroRoute
   '/sedes': typeof SedesRoute
+  '/api/brevo/webhook': typeof ApiBrevoWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/redes': typeof RedesRoute
   '/registro': typeof RegistroRoute
   '/sedes': typeof SedesRoute
+  '/api/brevo/webhook': typeof ApiBrevoWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/redes': typeof RedesRoute
   '/registro': typeof RegistroRoute
   '/sedes': typeof SedesRoute
+  '/api/brevo/webhook': typeof ApiBrevoWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/redes'
     | '/registro'
     | '/sedes'
+    | '/api/brevo/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/redes'
     | '/registro'
     | '/sedes'
+    | '/api/brevo/webhook'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/redes'
     | '/registro'
     | '/sedes'
+    | '/api/brevo/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   RedesRoute: typeof RedesRoute
   RegistroRoute: typeof RegistroRoute
   SedesRoute: typeof SedesRoute
+  ApiBrevoWebhookRoute: typeof ApiBrevoWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SedesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/brevo/webhook': {
+      id: '/api/brevo/webhook'
+      path: '/api/brevo/webhook'
+      fullPath: '/api/brevo/webhook'
+      preLoaderRoute: typeof ApiBrevoWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   RedesRoute: RedesRoute,
   RegistroRoute: RegistroRoute,
   SedesRoute: SedesRoute,
+  ApiBrevoWebhookRoute: ApiBrevoWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
