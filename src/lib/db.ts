@@ -87,13 +87,7 @@ function toSql(run: Run): Sql {
 
 function createNeonSql(): Promise<Sql> {
   globalRef.__pgSqlPromise__ ??= (async () => {
-    // Regular Postgres driver: node-postgres (`pg`) — works directly with Neon's
-    // pooled endpoint. One pool per process; warm serverless instances reuse it.
-    const { Pool, types } = await import("pg");
-    types.setTypeParser(OID_INT8, Number);
-    types.setTypeParser(OID_DATE, identity);
-    types.setTypeParser(OID_INTERVAL, identity);
-    const pool = new Pool({ connectionString: databaseUrl });
+    const pool = await openNeonPool(databaseUrl!);
     return toSql(async <T>(text: string, params: unknown[]) => {
       const res = await pool.query(text, params);
       return res.rows as T[];
@@ -103,6 +97,49 @@ function createNeonSql(): Promise<Sql> {
     throw err;
   });
   return globalRef.__pgSqlPromise__;
+}
+
+function configurePgTypes(types: {
+  setTypeParser: (oid: number, parser: (value: string) => unknown) => void;
+}) {
+  types.setTypeParser(OID_INT8, Number);
+  types.setTypeParser(OID_DATE, identity);
+  types.setTypeParser(OID_INTERVAL, identity);
+}
+
+function connectionRefused(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  if ("code" in err && (err as { code?: string }).code === "ECONNREFUSED") return true;
+  if ("errors" in err && Array.isArray((err as { errors?: unknown[] }).errors)) {
+    return (err as { errors: unknown[] }).errors.some(connectionRefused);
+  }
+  return false;
+}
+
+/** pg on TCP when the host allows it (Vercel). WebSocket over 443 when it does not. */
+async function openNeonPool(connectionString: string) {
+  const { Pool, types } = await import("pg");
+  configurePgTypes(types);
+  const pool = new Pool({
+    connectionString,
+    max: 5,
+    connectionTimeoutMillis: 5000,
+  });
+  try {
+    const client = await pool.connect();
+    client.release();
+    const { attachDatabasePool } = await import("@vercel/functions");
+    attachDatabasePool(pool);
+    return pool;
+  } catch (err) {
+    await pool.end().catch(() => undefined);
+    if (!connectionRefused(err)) throw err;
+  }
+  const neon = await import("@neondatabase/serverless");
+  const ws = (await import("ws")).default;
+  neon.neonConfig.webSocketConstructor = ws;
+  configurePgTypes(neon.types);
+  return new neon.Pool({ connectionString, max: 5 });
 }
 
 async function createPgliteSql(): Promise<Sql> {

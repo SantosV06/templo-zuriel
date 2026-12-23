@@ -8,3 +8,4 @@ screenshots/
 artifacts/
 .grok/preview.log
 .grok/og-pending
+.neon

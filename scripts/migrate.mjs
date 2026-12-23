@@ -16,9 +16,13 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import pg from "pg";
+import { Pool as NeonPool, neonConfig } from "@neondatabase/serverless";
+import ws from "ws";
 import { pendingMigrations } from "./migration-plan.mjs";
 
-const databaseUrl = process.env.DATABASE_URL;
+// Migrations need a direct connection. PgBouncer (the pooled URL) drops session
+// state, so a multi-statement file can fail even though the SQL is valid.
+const databaseUrl = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!databaseUrl) {
   console.log(
     "[migrate] DATABASE_URL not set — skipping (the PGLite fallback migrates itself).",
@@ -27,6 +31,31 @@ if (!databaseUrl) {
 }
 
 const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), "..", "migrations");
+
+function refused(err) {
+  if (!err || typeof err !== "object") return false;
+  if (err.code === "ECONNREFUSED") return true;
+  return Array.isArray(err.errors) && err.errors.some(refused);
+}
+
+async function openClient(connectionString) {
+  const pool = new pg.Pool({
+    connectionString,
+    max: 1,
+    connectionTimeoutMillis: 5000,
+  });
+  try {
+    const client = await pool.connect();
+    return { pool, client, via: "pg" };
+  } catch (err) {
+    await pool.end().catch(() => undefined);
+    if (!refused(err)) throw err;
+  }
+  neonConfig.webSocketConstructor = ws;
+  const neonPool = new NeonPool({ connectionString, max: 1 });
+  const client = await neonPool.connect();
+  return { pool: neonPool, client, via: "websocket" };
+}
 
 async function main() {
   let entries;
@@ -42,8 +71,8 @@ async function main() {
     return;
   }
 
-  const pool = new pg.Pool({ connectionString: databaseUrl, max: 1 });
-  const client = await pool.connect();
+  const { pool, client, via } = await openClient(databaseUrl);
+  console.log(`[migrate] connected via ${via}`);
   try {
     await client.query(
       "CREATE TABLE IF NOT EXISTS _migrations (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())",
